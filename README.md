@@ -1,0 +1,1 @@
+# potravinypevala.sk
