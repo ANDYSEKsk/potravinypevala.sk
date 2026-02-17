@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alko nápoje | Potraviny Pevala</title>
+    <link rel="icon" href="logo final.png">
+    <style>
+        :root {
+            --hlavna: #52a400;
+            --tmava: #222;
+            --pozadie: #fcfcfc;
+            --biela: #fff;
+            --akcent: #ff9800;
+            --alko-zlata: #b8860b;
+        }
+
+        /* ANIMÁCIA NAČÍTANIA */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            margin: 0;
+            line-height: 1.8;
+            color: var(--tmava);
+            background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url("store\ image.png");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            font-size: 18px;
+        }
+
+        /* HLAVIČKA - Logá v jednej rovine */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('obchod-bg.jpg') center/cover;
+            background-color: var(--hlavna);
+            color: white;
+            padding: 40px 5%;
+            display: flex;
+            align-items: center; 
+            justify-content: space-between;
+            text-align: center;
+            min-height: 250px;
+            overflow: hidden;
+        }
+
+        /* IDENTICKÉ NASTAVENIE PRE OBE LOGÁ */
+        .header-logo, .header-logo-right {
+            height: 180px; 
+            width: auto;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4)) drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 1s ease-out forwards;
+            flex-shrink: 0;
+        }
+
+        .header-logo:hover, .header-logo-right:hover { 
+            transform: scale(1.08); 
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.5));
+        }
+
+        .header-content { 
+            flex: 1; 
+            padding: 0 30px; 
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+
+        header h1 { 
+            margin: 0; 
+            font-size: 2.8em; 
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7); 
+        }
+        header p { 
+            margin: 5px 0 0 0; 
+            font-size: 1.3em; 
+            font-weight: 300;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        /* NAVIGÁCIA */
+        nav {
+            background: var(--tmava);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 5%;
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 15px; }
+        .nav-font-btns { display: flex; gap: 5px; margin-right: 15px; border-right: 1px solid #444; padding-right: 15px; }
+        .btn-nav-control { background: #444; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: 0.3s; }
+        .btn-nav-control:hover { background: var(--hlavna); color: black; }
+        .nav-links a { color: white; text-decoration: none; font-weight: bold; padding: 10px; }
+
+        /* OBSAH */
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border: 2px solid var(--akcent);
+            color: #e65100;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 12px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.1);
+        }
+
+        .alko-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .alko-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #eee;
+            text-align: center;
+            transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .alko-card:hover { 
+            transform: translateY(-10px);
+            border-color: var(--alko-zlata);
+            box-shadow: 0 12px 25px rgba(184, 134, 11, 0.15);
+        }
+
+        .alko-card span { font-size: 4em; display: block; margin-bottom: 15px; }
+        .alko-card h3 { color: var(--alko-zlata); margin: 10px 0; font-size: 1.4em; }
+        .alko-card p { color: #555; font-size: 0.95em; }
+
+        @media (max-width: 1100px) {
+            header { flex-direction: column; gap: 20px; text-align: center; padding: 40px 20px; }
+            .header-logo, .header-logo-right { height: 150px; }
+            nav { flex-direction: column; padding: 15px; }
+            .alko-card:hover { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body id="main-body">
+
+<header>
+    <img src="logo final.png" alt="Logo Pevala" class="header-logo">
+    <div class="header-content">
+        <h1>Potraviny Pevala</h1>
+        <p>Výber nápojov pre Vaše slávnostné chvíle i zaslúžený oddych.</p>
+    </div>
+    <img src="go east.png" alt="Logo Go East" class="header-logo-right">
+</header>
+
+<nav>
+    <div class="nav-left">
+        <div class="nav-font-btns">
+            <button class="btn-nav-control" onclick="changeFontSize(1)">A+</button>
+            <button class="btn-nav-control" onclick="changeFontSize(-1)">A-</button>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">← Späť na hlavnú stránku</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="warning-box">
+        🔞 Predaj alkoholických nápojov je v našej predajni povolený len osobám starším ako 18 rokov.
+    </div>
+
+    <h2 style="border-bottom: 4px solid var(--alko-zlata); display: inline-block; margin-bottom: 30px;">Naša ponuka nápojov</h2>
+    
+    <div class="alko-grid">
+        <div class="alko-card">
+            <span>🍺</span>
+            <h3>Pivo</h3>
+            <p>Široký výber fľaškového i plechovkového piva od najlepších slovenských a českých pivovarov.</p>
+        </div>
+        <div class="alko-card">
+            <span>🍷</span>
+            <h3>Víno</h3>
+            <p>Kvalitné vína od miestnych i svetových vinárov – biele, červené aj ružové pre každú príležitosť.</p>
+        </div>
+        <div class="alko-card">
+            <span>🥃</span>
+            <h3>Destiláty</h3>
+            <p>Tradičné slovenské liehoviny, prémiové giny, rumy a obľúbené bylinné likéry.</p>
+        </div>
+        <div class="alko-card">
+            <span>🥂</span>
+            <h3>Sekty a Prosecco</h3>
+            <p>Oslávte výnimočné dni s bublinkami z našej ponuky sektov a perlivých vín.</p>
+        </div>
+    </div>
+</div>
+
+<footer style="background: var(--tmava); color: white; text-align: center; padding: 40px; margin-top: 50px;">
+    <p style="margin: 0;">&copy; 2026 Potraviny Pevala. <br> Pite s rozumom a vychutnávajte zodpovedne.</p>
+</footer>
+
+<script>
+    function changeFontSize(dir) {
+        const body = document.getElementById('main-body');
+        let size = parseFloat(window.getComputedStyle(body).fontSize);
+        body.style.fontSize = (size + (dir * 2)) + 'px';
+    }
+</script>
+
+</body>
+</html>
