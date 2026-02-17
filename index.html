@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potraviny Pevala | Čerstvosť z Nového Mesta</title>
+    <link rel="icon" href="logo final.png">
+
+    <style>
+        :root {
+            --hlavna: #52a400;
+            --tmava: #222;
+            --pozadie: #fcfcfc;
+            --biela: #fff;
+            --akcent: #ff9800;
+            --base-font: 18px;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            margin: 0;
+            line-height: 1.8;
+            color: var(--tmava);
+            background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url("store image.png");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            font-size: var(--base-font);
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('obchod-bg.jpg') center/cover;
+            background-color: var(--hlavna);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 220px;
+        }
+
+        .header-logo, .header-logo-right { height: 160px; width: auto; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4)); transition: 0.3s; cursor: pointer; }
+        .header-logo:hover, .header-logo-right:hover { transform: scale(1.06); }
+        .header-content { flex: 1; padding: 0 40px; text-align: center; }
+        header h1 { margin: 0; font-size: 2.5em; text-shadow: 3px 3px 10px rgba(0,0,0,0.8); }
+
+        /* NAVIGÁCIA */
+        nav { background: var(--tmava); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; padding: 10px 5%; }
+        .nav-links a { color: white; text-decoration: none; font-weight: bold; padding: 10px; transition: 0.2s; }
+        .nav-links a:hover { color: var(--hlavna); }
+
+        .nav-controls { display: flex; align-items: center; gap: 15px; }
+        .font-btns button { background: #444; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; font-weight: bold; }
+        .auth-btns a, .auth-btns button { text-decoration: none; font-weight: bold; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+        .btn-login { color: white; background: transparent; border: 1px solid white; margin-right: 5px; }
+        .btn-reg { background: var(--hlavna); color: white; border: none; }
+
+        /* SEKcie */
+        section { padding: 60px 20px; max-width: 1000px; margin: auto; }
+        h2 { border-bottom: 4px solid var(--hlavna); display: inline-block; margin-bottom: 30px; }
+
+        /* PRODUKTY */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .product { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; transition: 0.3s; color: inherit; text-decoration: none; display: block; }
+        .product:hover { transform: translateY(-5px); border-bottom: 3px solid var(--hlavna); }
+
+        /* GALERIA */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; }
+        .gallery-item { height: 140px; overflow: hidden; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.1); background: #eee; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s; display: block; }
+
+        /* LIGHTBOX SO ŠÍPKAMI */
+        .lightbox { display: none; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; user-select: none; }
+        .lightbox-content { position: relative; max-width: 90%; max-height: 80%; text-align: center; }
+        .lightbox-img { max-width: 100%; max-height: 75vh; border: 3px solid white; border-radius: 4px; }
+        .lightbox-caption { color: white; margin-top: 15px; font-size: 1.2em; font-weight: bold; }
+        .arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); color: white; border: none; font-size: 40px; padding: 10px 20px; cursor: pointer; border-radius: 5px; transition: 0.3s; z-index: 10001; }
+        .arrow:hover { background: var(--hlavna); }
+        .arrow-left { left: -80px; }
+        .arrow-right { right: -80px; }
+        .close-lb { position: absolute; top: -50px; right: 0; color: white; font-size: 40px; cursor: pointer; }
+
+        /* RECENZIE */
+        .review-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; border-left: 5px solid var(--hlavna); position: relative; }
+        .btn-delete { display: none; background: #ff4444; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; position: absolute; top: 10px; right: 10px; font-size: 12px; }
+        body.admin-mode .btn-delete { display: block; }
+        .stars { color: #ff9800; }
+        .review-form { background: #fff; padding: 30px; border-radius: 12px; margin-top: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .review-form input, .review-form textarea, .review-form select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        .btn-submit { background: var(--hlavna); color: white; border: none; padding: 15px; border-radius: 8px; width: 100%; cursor: pointer; font-weight: bold; font-size: 16px; }
+
+        /* KONTAKT */
+        .contact-card { background: #fff; padding: 30px; border-radius: 12px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .status-open { color: #52a400; font-weight: bold; }
+        .fb-link { color: #52a400; text-decoration: none; font-weight: bold; }
+
+        /* MODÁLNE OKNÁ (Login & Reg) */
+        .modal { display: none; position: fixed; z-index: 2000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 40px; border-radius: 15px; width: 380px; position: relative; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .modal-content h2 { margin-bottom: 20px; border-bottom: 3px solid var(--hlavna); display: inline-block; padding-bottom: 5px; }
+        
+        /* Políčka v modaloch */
+        .modal-content input { 
+            display: block; 
+            width: 100%; 
+            padding: 12px; 
+            margin: 12px 0; 
+            border: 1px solid #ddd; 
+            border-radius: 8px; 
+            box-sizing: border-box; 
+            font-size: 16px;
+        }
+        .close-modal { position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; color: #888; transition: 0.3s; }
+        .close-modal:hover { color: var(--tmava); }
+
+        /* MOBILNÁ ÚPRAVA PRE ŠÍPKY */
+        @media (max-width: 900px) {
+            .arrow-left { left: 5px; }
+            .arrow-right { right: 5px; }
+            .arrow { padding: 10px 15px; font-size: 25px; background: rgba(0,0,0,0.5); }
+        }
+        /* PÄTIČKA */
+        footer {
+            background: var(--tmava);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+        .footer-content {
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .footer-links a {
+            color: var(--hlavna);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .footer-links a:hover {
+            color: white;
+        }
+        .copy {
+            font-size: 13px;
+            color: #888;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html"><img src="logo final.png" class="header-logo" alt="Logo"></a>
+    <div class="header-content">
+        <h1>Potraviny Pevala</h1>
+        <p>Kvalitné slovenské potraviny priamo vo vašom susedstve.</p>
+    </div>
+    <a href="https://www.koliada.eu/" target="_blank"><img src="go east.png" class="header-logo-right" alt="Partner"></a>
+</header>
+
+<nav>
+    <div class="nav-links">
+        <a href="#produkty">Ponuka</a>
+        <a href="#galeria">Galéria</a>
+        <a href="#recenzie">Recenzie</a>
+        <a href="#kontakt">Kontakt</a>
+    </div>
+    <div class="nav-controls">
+        <div class="font-btns">
+            <button onclick="changeFontSize(1)">A+</button>
+            <button onclick="changeFontSize(-1)">A-</button>
+        </div>
+        <div class="auth-btns">
+            <button class="btn-login" onclick="toggleModal('loginModal', true)">Prihlásenie</button>
+            <button class="btn-reg" onclick="toggleModal('regModal', true)">Registrácia</button>
+        </div>
+        <button onclick="toggleAdmin()" style="background:none; border:none; color:#555; cursor:pointer; font-size:10px;">Admin</button>
+    </div>
+</nav>
+
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="toggleModal('loginModal', false)">&times;</span>
+        <h2>Prihlásenie</h2>
+        <input type="text" placeholder="Používateľské meno">
+        <input type="password" placeholder="Heslo">
+        <button class="btn-submit" onclick="alert('Prihlásenie úspešné!')">Vstúpiť</button>
+        <p style="font-size: 14px; margin-top: 15px;">Ešte nemáte účet? <a href="javascript:void(0)" onclick="toggleModal('loginModal', false); toggleModal('regModal', true);" style="color: var(--hlavna); font-weight: bold;">Zaregistrujte sa</a></p>
+    </div>
+</div>
+
+<div id="regModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="toggleModal('regModal', false)">&times;</span>
+        <h2>Registrácia</h2>
+        <input type="text" placeholder="Celé meno">
+        <input type="email" placeholder="E-mailová adresa">
+        <input type="password" placeholder="Zvoľte si heslo">
+        <input type="password" placeholder="Zopakujte heslo">
+        <button class="btn-submit" onclick="alert('Registrácia prebehla úspešne! Vitajte u Pevalu.')">Vytvoriť účet</button>
+        <p style="font-size: 14px; margin-top: 15px;">Už máte účet? <a href="javascript:void(0)" onclick="toggleModal('regModal', false); toggleModal('loginModal', true);" style="color: var(--hlavna); font-weight: bold;">Prihláste sa</a></p>
+    </div>
+</div>
+
+<section id="produkty">
+    <h2>Čo u nás nájdete?</h2>
+    <div class="product-grid">
+        <a href="pecivo.html" class="product">🥖 <strong>Čerstvé pečivo</strong></a>
+        <a href="ovocie-zelenina.html" class="product">🍎 <strong>Ovocie a zelenina</strong></a>
+        <a href="med.html" class="product">🍯 <strong>Pravý med</strong></a>
+        <a href="vajcia.html" class="product">🥚 <strong>Domáce vajcia</strong></a>
+        <a href="sladke.html" class="product">🍩 <strong>Sladké jedlo</strong></a>
+        <a href="slane.html" class="product">🍟 <strong>Slané jedlo</strong></a>
+        <a href="nealko.html" class="product">🥤 <strong>Nealko nápoje</strong></a>
+        <a href="alko.html" class="product">🍺 <strong>Alko nápoje</strong></a>
+        <a href="maso.html" class="product">🍗 <strong>Mäsové výrobky</strong></a>
+        <a href="koreniny.html" class="product">🌶️ <strong>Koreniny</strong></a>
+    </div>
+</section>
+
+<section id="galeria">
+    <h2>Galéria</h2>
+    <div class="gallery-grid" id="mainGallery"></div>
+</section>
+
+<div id="imageViewer" class="lightbox">
+    <div class="lightbox-content">
+        <span class="close-lb" onclick="closeLB()">&times;</span>
+        <button class="arrow arrow-left" onclick="changeImg(-1)">&#10094;</button>
+        <img id="fullImage" src="" class="lightbox-img" alt="Zväčšený náhľad">
+        <div id="imgCaption" class="lightbox-caption"></div>
+        <button class="arrow arrow-right" onclick="changeImg(1)">&#10095;</button>
+    </div>
+</div>
+
+<section id="recenzie">
+    <h2>Recenzie zákazníkov</h2>
+    <div id="reviewsList"></div>
+    
+    <div class="review-form">
+        <h3>Pridať hodnotenie</h3>
+        <input type="text" id="revName" placeholder="Vaše meno">
+        
+        <select id="revStars">
+            <option value="" disabled selected hidden>Vyberte hodnotenie</option>
+            <option value="★★★★★">5 Hviezdičiek ★★★★★</option>
+            <option value="★★★★☆">4 Hviezdičky ★★★★☆</option>
+            <option value="★★★☆☆">3 Hviezdičky ★★★☆☆</option>
+            <option value="★★☆☆☆">2 Hviezdičky ★★☆☆☆</option>
+            <option value="★☆☆☆☆">1 Hviezdičky ★☆☆☆☆</option>
+        </select>
+        
+        <textarea id="revText" placeholder="Sem napíšte svoju recenziu..." rows="4"></textarea>
+        <button class="btn-submit" onclick="addReview()">Odoslať recenziu</button>
+    </div>
+</section>
+
+<section id="kontakt">
+    <h2>Kontakt</h2>
+    <div class="contact-card">
+        <div>
+            <p>📍 <strong>Adresa:</strong> M. R. Štefánika 821/27, Nové Mesto n. V.</p>
+            <p>📞 <strong>Telefón:</strong> 0948 365 635</p>
+            <p>🕒 Po-Pi: 07:00-18:00, So: 06:00-12:00, Ne: <span class="status-open">07:00-11:00</span></p>
+        </div>
+        <div>
+            <p><strong>Sledujte nás:</strong></p>
+            <a href="#" class="fb-link">Facebook / Potraviny Pevala</a>
+            <br><br>
+            <p><strong>Náš partner:</strong></p>
+            <a href="https://www.koliada.eu/" target="_blank" style="text-decoration:none; color:var(--tmava); font-weight:bold;">Go East (Koliada)</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-logo-small">
+            <img src="logo final.png" alt="Logo" style="height: 60px; filter: grayscale(1) brightness(2);">
+        </div>
+        <div class="footer-links">
+            <a href="#produkty">Ponuka</a>
+            <a href="#galeria">Galéria</a>
+            <a href="#recenzie">Recenzie</a>
+            <a href="#kontakt">Kontakt</a>
+        </div>
+        <p>Potraviny Pevala – Vaša denná dávka čerstvosti v Novom Meste nad Váhom.</p>
+        <div class="copy">
+            &copy; 2026 Potraviny Pevala. Všetky práva vyhradené. <br>
+            Partner projektu: <a href="https://www.koliada.eu/" target="_blank" style="color:#888;">Go East (Koliada)</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // ZMENA PÍSMA
+    let currentFontSize = 18;
+    function changeFontSize(delta) {
+        currentFontSize += delta;
+        if(currentFontSize < 12) currentFontSize = 12;
+        if(currentFontSize > 26) currentFontSize = 26;
+        document.documentElement.style.setProperty('--base-font', currentFontSize + 'px');
+    }
+
+    function toggleModal(id, show) {
+        const modal = document.getElementById(id);
+        if (modal) {
+            modal.style.display = show ? 'flex' : 'none';
+        }
+    }
+
+    // GALÉRIA
+    const zoznamFotiek = [
+        { src: 'IMG_4318.jpg', alt: 'Špaldová múka biela hladká' },
+        { src: 'IMG_4314.jpg', alt: 'Špaldová múka celozrnná polohrubá' },
+        { src: 'IMG_4320.jpg', alt: 'Cícerová múka' },
+        { src: 'IMG_4342.jpg', alt: 'Mliečne výrobky' },
+        { src: 'IMG_4327.jpg', alt: 'Ražná múka' },
+        { src: 'IMG_4328.jpg', alt: 'Pohánková krupica' },
+        { src: 'IMG_4337.jpg', alt: 'Múky' },
+        { src: 'IMG_4345.jpg', alt: 'Bulgur' },
+        { src: 'IMG_4346.jpg', alt: 'Zemiakové vločky' },
+        { src: 'IMG_4350.jpg', alt: 'Cigória' }
+    ];
+    
+    let currentIndex = 0;
+
+    function generujGalériu() {
+        const grid = document.getElementById('mainGallery');
+        if (!grid) return;
+        grid.innerHTML = ""; 
+        
+        zoznamFotiek.forEach((f, index) => {
+            const d = document.createElement('div');
+            d.className = 'gallery-item';
+            d.onclick = () => openLB(index);
+            d.innerHTML = `<img src="${f.src}" alt="${f.alt}">`;
+            grid.appendChild(d);
+        });
+    }
+
+    function openLB(index) {
+        currentIndex = index;
+        updateLB();
+        document.getElementById('imageViewer').style.display = 'flex';
+    }
+
+    function closeLB() { 
+        document.getElementById('imageViewer').style.display = 'none'; 
+    }
+
+    function changeImg(delta) {
+        currentIndex += delta;
+        if (currentIndex >= zoznamFotiek.length) currentIndex = 0;
+        if (currentIndex < 0) currentIndex = zoznamFotiek.length - 1;
+        updateLB();
+    }
+
+    function updateLB() {
+        const img = document.getElementById('fullImage');
+        const cap = document.getElementById('imgCaption');
+        if(img) img.src = zoznamFotiek[currentIndex].src;
+        if(cap) cap.innerText = zoznamFotiek[currentIndex].alt;
+    }
+
+    window.onclick = function(event) {
+        if (event.target.classList.contains('lightbox')) closeLB();
+        if (event.target.classList.contains('modal')) event.target.style.display = 'none';
+    }
+
+    // RECENZIE S FILTROM
+    let recenzie = JSON.parse(localStorage.getItem('pevala_reviews')) || [];
+    
+    // Zoznam zakázaných slov (môžeš dopĺňať)
+    const zakazaneSlova = ["vyjban", "nakot", "jeb", "kokot", "pica"];
+
+    function zobrazRecenzie() {
+        const list = document.getElementById('reviewsList');
+        if(!list) return;
+        list.innerHTML = "";
+        recenzie.forEach((r, index) => {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `<button class="btn-delete" onclick="deleteReview(${index})">Odstrániť</button>
+                <div class="stars">${r.hviezdy}</div><p>${r.text}</p><strong>- ${r.meno}</strong>`;
+            list.prepend(card);
+        });
+    }
+
+    function addReview() {
+        const meno = document.getElementById('revName').value || "Anonym";
+        const hviezdy = document.getElementById('revStars').value;
+        const text = document.getElementById('revText').value;
+
+        // Základná kontrola polí
+        if(!hviezdy) { alert("Prosím, vyberte počet hviezdičiek!"); return; }
+        if(!text) { alert("Prosím, napíšte text recenzie!"); return; }
+
+        // --- KONTROLA RECENZIE (FILTER) ---
+        const textNaKontrolu = text.toLowerCase();
+        const obsahujeVulgarnost = zakazaneSlova.some(slovo => textNaKontrolu.includes(slovo));
+
+        if (obsahujeVulgarnost) {
+            alert("Vaša recenzia obsahuje nevhodné výrazy a nebola schválená.");
+            return; // Zastaví pridávanie
+        }
+        // ----------------------------------
+
+        recenzie.push({ meno, hviezdy, text });
+        localStorage.setItem('pevala_reviews', JSON.stringify(recenzie));
+        zobrazRecenzie();
+
+        // Reset formulára
+        document.getElementById('revName').value = "";
+        document.getElementById('revText').value = "";
+        document.getElementById('revStars').selectedIndex = 0;
+    }
+
+    function deleteReview(index) {
+        if(confirm("Odstrániť túto recenziu?")) {
+            recenzie.splice(index, 1);
+            localStorage.setItem('pevala_reviews', JSON.stringify(recenzie));
+            zobrazRecenzie();
+        }
+    }
+
+    function toggleAdmin() {
+        if(prompt("Admin heslo:") === "pevala123") document.body.classList.toggle('admin-mode');
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (document.getElementById('imageViewer').style.display === 'flex') {
+            if (e.key === "ArrowLeft") changeImg(-1);
+            if (e.key === "ArrowRight") changeImg(1);
+            if (e.key === "Escape") closeLB();
+        }
+    });
+
+    window.onload = () => { generujGalériu(); zobrazRecenzie(); };
+</script>
+
+</body>
+</html>

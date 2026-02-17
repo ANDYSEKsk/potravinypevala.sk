@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sladké jedlo | Potraviny Pevala</title>
+    <link rel="icon" href="logo final.png">
+    <style>
+        :root {
+            --hlavna: #52a400;
+            --tmava: #222;
+            --pozadie: #fcfcfc;
+            --biela: #fff;
+            --akcent: #ff9800;
+            --ruzova: #ff85a1;
+        }
+
+        /* ANIMÁCIA NAČÍTANIA */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            margin: 0;
+            line-height: 1.8;
+            color: var(--tmava);
+            background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url("store\ image.png");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            font-size: 18px;
+        }
+
+        /* HLAVIČKA - Logá v jednej rovine */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('obchod-bg.jpg') center/cover;
+            background-color: var(--hlavna);
+            color: white;
+            padding: 40px 5%;
+            display: flex;
+            align-items: center; 
+            justify-content: space-between;
+            text-align: center;
+            min-height: 250px;
+            overflow: hidden;
+        }
+
+        /* IDENTICKÉ NASTAVENIE PRE OBE LOGÁ */
+        .header-logo, .header-logo-right {
+            height: 180px; 
+            width: auto;
+            /* Vylepšený hlboký tieň */
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4)) drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 1s ease-out forwards;
+            flex-shrink: 0;
+        }
+
+        /* Efekt pri prejdení myšou pre obe logá */
+        .header-logo:hover, .header-logo-right:hover { 
+            transform: scale(1.08); 
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.5));
+        }
+
+        .header-content { 
+            flex: 1; 
+            padding: 0 30px; 
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+
+        header h1 { 
+            margin: 0; 
+            font-size: 3em; 
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.8); 
+        }
+        
+        header p { 
+            margin: 10px 0 0 0; 
+            font-size: 1.4em; 
+            font-weight: 300;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        /* NAVIGÁCIA */
+        nav {
+            background: var(--tmava);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 5%;
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 15px; }
+        .nav-font-btns { display: flex; gap: 5px; margin-right: 15px; border-right: 1px solid #444; padding-right: 15px; }
+        .btn-nav-control { background: #444; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: 0.3s; }
+        .btn-nav-control:hover { background: var(--hlavna); color: black; }
+        .nav-links a { color: white; text-decoration: none; font-weight: bold; padding: 10px; }
+
+        /* OBSAH */
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .sweet-intro {
+            background: #fff0f5;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 8px solid var(--ruzova);
+        }
+
+        .sweet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .sweet-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .sweet-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 8px 20px rgba(255, 133, 161, 0.15);
+            border-color: var(--ruzova);
+        }
+
+        .sweet-card span { font-size: 3.5em; display: block; margin-bottom: 10px; }
+        .sweet-card h3 { color: #d81b60; margin: 10px 0; }
+
+        @media (max-width: 1100px) {
+            header { flex-direction: column; gap: 20px; text-align: center; padding: 40px 20px; }
+            .header-logo, .header-logo-right { height: 150px; }
+            nav { flex-direction: column; padding: 15px; }
+        }
+    </style>
+</head>
+<body id="main-body">
+
+<header>
+    <img src="logo final.png" alt="Logo Pevala" class="header-logo">
+    <div class="header-content">
+        <h1>Sladké maškrty</h1>
+        <p>Pre sladší deň a radostné chvíle.</p>
+    </div>
+    <img src="go east.png" alt="Logo Go East" class="header-logo-right">
+</header>
+
+<nav>
+    <div class="nav-left">
+        <div class="nav-font-btns">
+            <button class="btn-nav-control" onclick="changeFontSize(1)">A+</button>
+            <button class="btn-nav-control" onclick="changeFontSize(-1)">A-</button>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">← Späť na hlavnú stránku</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <h2 style="border-bottom: 4px solid var(--ruzova); display: inline-block;">Ponuka sladkostí</h2>
+    
+    <div class="sweet-intro">
+        <strong>Potešte seba aj svojich blízkych!</strong><br>
+        V našej ponuke nájdete poctivé slovenské keksy, čokolády, ale aj čerstvé zákusky a sladké drobnosti pre deti.
+    </div>
+
+    <div class="sweet-grid">
+        <div class="sweet-card">
+            <span>🍫</span>
+            <h3>Čokolády a tyčinky</h3>
+            <p>Tradičné slovenské čokolády, oblátky a obľúbené sladké tyčinky kedykoľvek pod zub.</p>
+        </div>
+        <div class="sweet-card">
+            <span>🍪</span>
+            <h3>Keksy a sušienky</h3>
+            <p>Horalky, Kavenky a domáce balené sušienky, ktoré nesmú chýbať pri káve.</p>
+        </div>
+        <div class="sweet-card">
+            <span>🍯</span>
+            <h3>Sladké nátierky</h3>
+            <p>Kvalitné džemy s vysokým podielom ovocia a obľúbené lieskovcové krémy.</p>
+        </div>
+        <div class="sweet-card">
+            <span>🍭</span>
+            <h3>Cukríky a lízatká</h3>
+            <p>Bohatý výber gumených cukríkov, dražé a sladkostí pre najmenších.</p>
+        </div>
+    </div>
+</div>
+
+<footer style="background: var(--tmava); color: white; text-align: center; padding: 40px; margin-top: 50px;">
+    <p style="margin: 0;">&copy; 2026 Potraviny Pevala. <br> Sladký život so slovenskými potravinami.</p>
+</footer>
+
+<script>
+    function changeFontSize(dir) {
+        const body = document.getElementById('main-body');
+        let size = parseFloat(window.getComputedStyle(body).fontSize);
+        body.style.fontSize = (size + (dir * 2)) + 'px';
+    }
+</script>
+
+</body>
+</html>
